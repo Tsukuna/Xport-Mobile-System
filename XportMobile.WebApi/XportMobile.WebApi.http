@@ -1,0 +1,59 @@
+@Host = http://localhost:5059
+
+### List all active phones
+GET {{Host}}/api/phones
+Accept: application/json
+
+### Create a new phone
+POST {{Host}}/api/phones
+Content-Type: application/json
+
+{
+  "brand": "OnePlus",
+  "model": "13",
+  "storage": "256GB",
+  "color": "Midnight Ocean",
+  "costPrice": 620,
+  "sellingPrice": 799,
+  "stockQuantity": 8
+}
+
+### Update an existing phone
+PUT {{Host}}/api/phones/1
+Content-Type: application/json
+
+{
+  "brand": "Apple",
+  "model": "iPhone 16 Pro",
+  "storage": "256GB",
+  "color": "Natural Titanium",
+  "costPrice": 980,
+  "sellingPrice": 1129,
+  "stockQuantity": 15,
+  "isActive": true
+}
+
+### List recorded sales
+GET {{Host}}/api/sales
+Accept: application/json
+
+### Record a new sale (auto-reduces phone stock)
+POST {{Host}}/api/sales
+Content-Type: application/json
+
+{
+  "phoneId": 1,
+  "quantity": 1,
+  "unitSoldPrice": 1149,
+  "customerName": "Ko Htet",
+  "note": "Walk-in purchase"
+}
+
+### Download Daily Excel Report
+GET {{Host}}/api/reports/daily?date=2026-12-02
+
+### Download Weekly Excel Report
+GET {{Host}}/api/reports/weekly?startDate=2026-11-26
+
+### Download Monthly Excel Report
+GET {{Host}}/api/reports/monthly?year=2026&month=12

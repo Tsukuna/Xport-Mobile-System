@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="XportMobile.Database/XportMobile.Database.csproj" />
+  <Project Path="XportMobile.Domain/XportMobile.Domain.csproj" />
+  <Project Path="XportMobile.Shared/XportMobile.Shared.csproj" />
+  <Project Path="XportMobile.WebApi/XportMobile.WebApi.csproj" />
+</Solution>
